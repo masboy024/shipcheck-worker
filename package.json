@@ -1,0 +1,1 @@
+{"description":"ShipCheck remote agent server — A2A 1.0 (JSON-RPC) endpoint for the Forge rovo:agentConnector module; Cloudflare Workers port of agent-server (same routes, same scoring engine).","license":"MIT","main":"src/index.js","name":"shipcheck-agent-worker","private":true,"type":"module","version":"0.1.0"}

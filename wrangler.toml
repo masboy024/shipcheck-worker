@@ -1,0 +1,19 @@
+# ShipCheck Agent — Cloudflare Workers (free plan, tanpa kartu kredit)
+#
+# Deploy: hubungkan repo berisi folder ini sebagai root di dashboard
+# Cloudflare (Workers & Pages -> Create -> Connect to Git), atau jalankan
+# `npx wrangler deploy` dari folder ini. Langkah dashboard persis ada di
+# README.md folder ini.
+name = "shipcheck-agent"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Environment variables — atur di dashboard (Worker -> Settings ->
+# Variables and Secrets), BUKAN di file ini:
+#   FORGE_APP_ID    (WAJIB) ari:cloud:ecosystem::app/55730309-29a8-4f3f-aecd-7055c8b0a278
+#   FORGE_JWKS_URL  (opsional) override URL JWKS Atlassian; kosongkan untuk produksi.
+#
+# nodejs_compat SENGAJA tidak dipakai: worker ini murni Web API
+# (fetch handler, WebCrypto crypto.subtle, atob/TextEncoder) — tidak ada
+# satu pun API node: yang tersisa di src/.
